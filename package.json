@@ -1,0 +1,7 @@
+{
+  "name": "raghav-gupta-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": ".venv/bin/python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000"
+  }
+}

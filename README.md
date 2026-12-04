@@ -10,7 +10,7 @@ Python 3.11 or newer is required.
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn backend.main:app --reload
+npm run dev
 ```
 
 Open `http://127.0.0.1:8000` for the portfolio and `http://127.0.0.1:8000/admin` for the CMS.
