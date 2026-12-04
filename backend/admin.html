@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio CMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;800&display=swap">
+<style>
+:root{font-family:"DM Sans",system-ui,sans-serif;color:#080808;background:#F5F1EB;--teal:#2AA58C;--dark-teal:#186B57;--line:#D8D5D0;--muted:#555}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+header strong{font:800 1.1rem Sora,sans-serif;letter-spacing:.04em}header a{color:var(--dark-teal);font-weight:700}
+main{max-width:1120px;margin:40px auto;padding:0 20px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 10px 28px rgba(8,8,8,.045)}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.2}h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 8px}h2{font-size:1.2rem;margin:0 0 18px}.muted{color:var(--muted)}
+.login{max-width:440px;margin:8vh auto}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.field{display:grid;gap:6px;margin:14px 0}.field label{font-weight:700;font-size:.92rem}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:#080808;background:#fff}input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+textarea{min-height:320px;resize:vertical;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.btn{border:1px solid var(--teal);border-radius:999px;background:var(--teal);color:#080808;font-weight:700;padding:10px 18px}.btn.secondary{background:#fff;border-color:var(--line)}.btn.danger{background:#fff;border-color:#a33;color:#8a1515}
+.notice{min-height:1.5em;margin:10px 0;color:var(--dark-teal);font-weight:700}.notice.error{color:#8a1515}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:26px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700}.tab.active{background:var(--teal);border-color:var(--teal)}
+.workspace{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px}.list{display:grid;align-content:start;gap:8px;max-height:70vh;overflow:auto}.item{border:1px solid var(--line);background:#fff;text-align:left;border-radius:10px;padding:11px 12px}.item.active{border-color:var(--teal);box-shadow:inset 3px 0 var(--teal)}.item span{display:block;color:var(--muted);font-size:.82rem;margin-top:3px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.formgrid .field.wide{grid-column:1/-1}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}
+.messages{display:grid;gap:12px}.message{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}.message.unread{border-left:4px solid var(--teal)}.message p{white-space:pre-wrap;overflow-wrap:anywhere}.message time{color:var(--muted);font-size:.88rem}
+[hidden]{display:none!important}
+@media(max-width:720px){main{margin:22px auto}.workspace{grid-template-columns:1fr}.list{max-height:220px}.formgrid{grid-template-columns:1fr}.formgrid .field.wide{grid-column:auto}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<header><strong>RAGHAV GUPTA · CMS</strong><a href="/">View portfolio ↗</a></header>
+<main>
+<section class="panel login" id="loginPanel">
+<h1>Admin sign in</h1><p class="muted">Sign in to manage portfolio content and incoming messages.</p>
+<form id="loginForm">
+<div class="field"><label for="username">Username</label><input id="username" name="username" autocomplete="username" required></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+<button class="btn" type="submit">Sign in</button><p class="notice" id="loginNotice" role="status"></p>
+</form></section>
+
+<section id="dashboard" hidden>
+<div class="toolbar"><div><h1>Portfolio CMS</h1><p class="muted">Changes are saved to the local SQLite database.</p></div><div class="row"><button class="btn secondary" id="logoutButton" type="button">Sign out</button></div></div>
+<div class="tabs" role="tablist"><button class="tab active" data-panel="contentPanel" type="button">Site content</button><button class="tab" data-panel="messagesPanel" type="button">Contact inbox</button><button class="tab" data-panel="passwordPanel" type="button">Password</button></div>
+<p class="notice" id="dashboardNotice" role="status"></p>
+
+<section class="panel" id="contentPanel">
+<div class="toolbar"><div><h2>Manage content</h2><p class="muted">Edit one item at a time. Content fields use JSON.</p></div>
+<div class="row"><label for="collection">Collection</label><select id="collection"></select><button class="btn" id="newItem" type="button">New item</button></div></div>
+<div class="workspace">
+<div class="list" id="itemList" aria-label="Content items"></div>
+<form id="contentForm">
+<div class="formgrid">
+<div class="field"><label for="slug">Slug</label><input id="slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="80"></div>
+<div class="field"><label for="title">Admin title</label><input id="title" required maxlength="160"></div>
+<div class="field"><label for="sortOrder">Sort order</label><input id="sortOrder" type="number" min="0" value="0" required></div>
+<div class="field check"><input id="published" type="checkbox" checked><label for="published">Published</label></div>
+<div class="field wide"><label for="itemData">Content data (JSON)</label><textarea id="itemData" spellcheck="false" required></textarea></div>
+</div>
+<div class="row"><button class="btn" type="submit" id="saveItem">Save item</button><button class="btn danger" type="button" id="deleteItem">Delete item</button></div>
+</form></div>
+</section>
+
+<section class="panel" id="messagesPanel" hidden><div class="toolbar"><div><h2>Contact inbox</h2><p class="muted">Only signed-in admins can view these submissions.</p></div><button class="btn secondary" id="refreshMessages" type="button">Refresh</button></div><div class="messages" id="messageList"></div></section>
+
+<section class="panel" id="passwordPanel" hidden><h2>Change admin password</h2><form id="passwordForm"><div class="formgrid"><div class="field"><label for="currentPassword">Current password</label><input id="currentPassword" type="password" autocomplete="current-password" required></div><div class="field"><label for="newPassword">New password (12+ characters)</label><input id="newPassword" type="password" minlength="12" autocomplete="new-password" required></div></div><button class="btn" type="submit">Change password</button></form></section>
+</section>
+</main>
+<script>
+const $=selector=>document.querySelector(selector);
+const collections=["profile","services","skills","projects","education","experience","testimonials","pricing","blog"];
+let csrfToken="";
+let selectedId=null;
+function notice(target,message,error=false){target.textContent=message;target.classList.toggle("error",error)}
+async function request(path,options={}){const method=(options.method||"GET").toUpperCase(),headers={...(options.headers||{})};if(method!=="GET")headers["X-CSRF-Token"]=csrfToken;if(options.body)headers["Content-Type"]="application/json";const response=await fetch(path,{...options,method,headers,credentials:"same-origin"});if(response.status===204)return null;const result=await response.json();if(!response.ok)throw new Error(result.detail||"Request failed");return result}
+async function getCsrf(){const response=await fetch("/api/admin/csrf",{credentials:"same-origin"});if(!response.ok)throw new Error("Unable to initialize secure sign-in");const result=await response.json();csrfToken=result.csrf_token}
+function showDashboard(){ $("#loginPanel").hidden=true;$("#dashboard").hidden=false }
+function showLogin(){ $("#loginPanel").hidden=false;$("#dashboard").hidden=true }
+async function loadCollections(){const select=$("#collection");select.replaceChildren();for(const name of collections){const option=document.createElement("option");option.value=name;option.textContent=name;select.append(option)}await loadItems()}
+async function loadItems(keepId=null){const records=await request(`/api/admin/content/${encodeURIComponent($("#collection").value)}`);const list=$("#itemList");list.replaceChildren();records.forEach(record=>{const button=document.createElement("button");button.type="button";button.className="item";button.classList.toggle("active",record.id===keepId);button.addEventListener("click",()=>selectItem(record));const title=document.createElement("strong");title.textContent=record.title;const detail=document.createElement("span");detail.textContent=`${record.slug} · ${record.published?"Published":"Draft"}`;button.append(title,detail);list.append(button)});if(keepId){const selected=records.find(item=>item.id===keepId);if(selected)selectItem(selected);else resetEditor()}else if(records.length)selectItem(records[0]);else resetEditor()}
+function selectItem(item){selectedId=item.id;$("#slug").value=item.slug;$("#title").value=item.title;$("#sortOrder").value=item.sort_order;$("#published").checked=item.published;$("#itemData").value=JSON.stringify(item.data,null,2);$("#deleteItem").disabled=item.collection==="profile"}
+function resetEditor(){selectedId=null;$("#slug").value="";$("#title").value="";$("#sortOrder").value="0";$("#published").checked=true;$("#itemData").value="{}";$("#deleteItem").disabled=true}
+async function loadMessages(){const records=await request("/api/admin/messages");const list=$("#messageList");list.replaceChildren();if(!records.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="No contact messages yet.";list.append(empty);return}for(const message of records){const card=document.createElement("article");card.className=`message${message.is_read?"":" unread"}`;const heading=document.createElement("h3");heading.textContent=message.subject;const sender=document.createElement("p");sender.textContent=`${message.name} · ${message.email}`;const content=document.createElement("p");content.textContent=message.message;const date=document.createElement("time");date.dateTime=message.created_at;date.textContent=new Date(message.created_at).toLocaleString();const actions=document.createElement("div");actions.className="row";const read=document.createElement("button");read.className="btn secondary";read.type="button";read.textContent=message.is_read?"Mark unread":"Mark read";read.addEventListener("click",async()=>{try{await request(`/api/admin/messages/${message.id}`,{method:"PATCH",body:JSON.stringify({is_read:!message.is_read})});await loadMessages()}catch(error){notice($("#dashboardNotice"),error.message,true)}});const remove=document.createElement("button");remove.className="btn danger";remove.type="button";remove.textContent="Delete";remove.addEventListener("click",async()=>{if(!confirm("Delete this contact message?"))return;try{await request(`/api/admin/messages/${message.id}`,{method:"DELETE"});await loadMessages()}catch(error){notice($("#dashboardNotice"),error.message,true)}});actions.append(read,remove);card.append(heading,sender,content,date,actions);list.append(card)}}
+$("#loginForm").addEventListener("submit",async event=>{event.preventDefault();const button=event.currentTarget.querySelector("button");button.disabled=true;try{await getCsrf();const session=await request("/api/admin/login",{method:"POST",body:JSON.stringify({username:$("#username").value,password:$("#password").value})});csrfToken=session.csrf_token;showDashboard();await loadCollections();await loadMessages();notice($("#dashboardNotice"),"Signed in.")}catch(error){notice($("#loginNotice"),error.message,true)}finally{button.disabled=false}});
+$("#collection").addEventListener("change",async()=>{try{await loadItems()}catch(error){notice($("#dashboardNotice"),error.message,true)}});
+$("#newItem").addEventListener("click",resetEditor);
+$("#contentForm").addEventListener("submit",async event=>{event.preventDefault();let data;try{data=JSON.parse($("#itemData").value)}catch{notice($("#dashboardNotice"),"Content data must be valid JSON.",true);return}const payload={slug:$("#slug").value,title:$("#title").value,data,published:$("#published").checked,sort_order:Number($("#sortOrder").value)};const path=`/api/admin/content/${encodeURIComponent($("#collection").value)}${selectedId?`/${selectedId}`:""}`;try{const result=await request(path,{method:selectedId?"PUT":"POST",body:JSON.stringify(payload)});selectedId=result.id;await loadItems(selectedId);notice($("#dashboardNotice"),"Content saved. Reload the portfolio to view changes.")}catch(error){notice($("#dashboardNotice"),error.message,true)}});
+$("#deleteItem").addEventListener("click",async()=>{if(!selectedId||!confirm("Delete this content item?"))return;try{await request(`/api/admin/content/${encodeURIComponent($("#collection").value)}/${selectedId}`,{method:"DELETE"});await loadItems();notice($("#dashboardNotice"),"Content item deleted.")}catch(error){notice($("#dashboardNotice"),error.message,true)}});
+$("#refreshMessages").addEventListener("click",async()=>{try{await loadMessages();notice($("#dashboardNotice"),"Inbox refreshed.")}catch(error){notice($("#dashboardNotice"),error.message,true)}});
+document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",async()=>{document.querySelectorAll(".tab").forEach(tab=>tab.classList.toggle("active",tab===button));document.querySelectorAll("#contentPanel,#messagesPanel,#passwordPanel").forEach(panel=>panel.hidden=panel.id!==button.dataset.panel);if(button.dataset.panel==="messagesPanel")try{await loadMessages()}catch(error){notice($("#dashboardNotice"),error.message,true)}}));
+$("#logoutButton").addEventListener("click",async()=>{try{await request("/api/admin/logout",{method:"POST"});showLogin();notice($("#loginNotice"),"You have been signed out.")}catch(error){notice($("#dashboardNotice"),error.message,true)}});
+$("#passwordForm").addEventListener("submit",async event=>{event.preventDefault();try{await request("/api/admin/password",{method:"POST",body:JSON.stringify({current_password:$("#currentPassword").value,new_password:$("#newPassword").value})});showLogin();notice($("#loginNotice"),"Password changed. Sign in with your new password.")}catch(error){notice($("#dashboardNotice"),error.message,true)}});
+(async()=>{try{await getCsrf()}catch(error){notice($("#loginNotice"),error.message,true)}})();
+</script>
+</body>
+</html>

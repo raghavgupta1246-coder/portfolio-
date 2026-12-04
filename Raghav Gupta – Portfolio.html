@@ -133,6 +133,8 @@ form .f{grid-column:1/-1}
 input,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit}
 input:focus,textarea:focus{border-color:var(--ac);outline:0}
 .ok{display:none;color:var(--ac-ink);font-weight:700}
+.cms-status{padding:10px 0;color:var(--mut);text-align:center;font-size:.9rem}.cms-status.error{color:#8a1515}
+.hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--mut);font-size:.92rem}
 footer .soc{justify-content:center;margin:0 0 16px}
 @media(max-width:900px){
@@ -270,8 +272,9 @@ section{padding:66px 0}
 <div class="ci"><i>@</i><div><b>Instagram</b><a href="https://www.instagram.com/bizzwithraghav" target="_blank" rel="noopener"><span>@bizzwithraghav</span></a></div></div>
 </div>
 <form id="cf" class="card">
-<input required placeholder="Full name *" aria-label="Full name"><input required type="email" placeholder="Email address *" aria-label="Email">
-<input class="f" required placeholder="Subject *" aria-label="Subject"><textarea class="f" required rows="5" placeholder="Message *" aria-label="Message"></textarea>
+<input id="contact-name" required minlength="2" maxlength="100" placeholder="Full name *" aria-label="Full name"><input id="contact-email" required type="email" maxlength="254" placeholder="Email address *" aria-label="Email">
+<input id="contact-subject" class="f" required minlength="3" maxlength="160" placeholder="Subject *" aria-label="Subject"><textarea id="contact-message" class="f" required minlength="10" maxlength="5000" rows="5" placeholder="Message *" aria-label="Message"></textarea>
+<label class="hp" aria-hidden="true">Leave this field empty<input id="contact-website" tabindex="-1" autocomplete="off"></label>
 <label class="f"><input type="checkbox" required style="width:auto"> I accept the terms and conditions.</label>
 <div class="f"><button class="btn" type="submit">Send Message</button> <span class="ok" id="ok" role="status">Thanks, your message is sent successfully.</span></div>
 </form></div></div></section>
@@ -279,7 +282,7 @@ section{padding:66px 0}
 
 <footer><div class="wrap">
 <div class="soc"><a href="https://www.linkedin.com/in/raghav-gupta-483aa9344" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/bizzwithraghav" target="_blank" rel="noopener">Instagram</a></div>
-© 2026 <b>Raghav Gupta</b>. All rights reserved.</div></footer>
+© 2026 <b>Raghav Gupta</b>. All rights reserved.<p id="cms-status" class="cms-status" role="status" aria-live="polite"></p></div></footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -295,7 +298,6 @@ addEventListener('scroll',()=>{let c='';secs.forEach(s=>{if(scrollY>=s.offsetTop
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(!x.isIntersecting)return;
 x.target.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%');io.unobserve(x.target)}),{threshold:.25});
 io.observe($('#skills'));
-$$('[data-n]').forEach(el=>{const n=+el.dataset.n;let i=0;const t=setInterval(()=>{el.textContent=++i;if(i>=n)clearInterval(t)},90)});
 // typed roles
 const roles=['Future Software Engineer','Web Developer in Progress','Startup Storyteller'];let r=0;
 setInterval(()=>{r=(r+1)%roles.length;$('#typed').textContent=roles[r]},2800);
@@ -303,13 +305,29 @@ setInterval(()=>{r=(r+1)%roles.length;$('#typed').textContent=roles[r]},2800);
 $$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
 $$('.wk').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.c!==b.dataset.f))});
 // testimonials slider
-const tt=$('#tt'),n=tt.children.length,dots=$('#dots');let k=0,tm;
-for(let i=0;i<n;i++){const d=document.createElement('button');d.setAttribute('aria-label','Review '+(i+1));d.onclick=()=>go(i);dots.appendChild(d)}
-function go(i){k=i;tt.style.transform=innerWidth<=640?`translateX(-${i*100}%)`:'';[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));clearInterval(tm);tm=setInterval(()=>go((k+1)%n),5500)}
-addEventListener('resize',()=>{tt.style.transform=innerWidth<=640?`translateX(-${k*100}%)`:''});
-go(0);
-// contact form (front-end only)
-$('#cf').onsubmit=e=>{e.preventDefault();$('#ok').style.display='inline';e.target.reset()};
+const tt=$('#tt'),dots=$('#dots');let k=0,tm;
+function go(i){const count=tt.children.length;if(!count)return;k=(i+count)%count;tt.style.transform=innerWidth<=640?`translateX(-${k*100}%)`:'';[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===k));clearInterval(tm);tm=setInterval(()=>go((k+1)%count),5500)}
+function rebuildDots(){clearInterval(tm);dots.replaceChildren();for(let i=0;i<tt.children.length;i++){const dot=document.createElement('button');dot.setAttribute('aria-label','Review '+(i+1));dot.onclick=()=>go(i);dots.append(dot)}go(Math.min(k,Math.max(0,tt.children.length-1)))}
+addEventListener('resize',()=>{if(tt.children.length)tt.style.transform=innerWidth<=640?`translateX(-${k*100}%)`:''});
+rebuildDots();
+
+function node(tag,text='',className=''){const element=document.createElement(tag);if(text!==null)element.textContent=String(text);if(className)element.className=className;return element}
+function validHref(href){if(typeof href!=='string')return false;if(/^#[a-zA-Z0-9_-]+$/.test(href))return true;try{return ['http:','https:','mailto:'].includes(new URL(href,location.origin).protocol)}catch{return false}}
+function makeLink(label,href,className='l'){const link=node('a',label,className);link.href=validHref(href)?href:'#contact';if(/^https?:\/\//i.test(link.href)){link.target='_blank';link.rel='noopener'}return link}
+function renderSocials(profile){const socialLinks=Array.isArray(profile.socials)?profile.socials:[];for(const container of [$('.hero .soc'),$('footer .soc')]){container.replaceChildren(...socialLinks.map(item=>makeLink(item.label,item.href,'')))}for(const item of socialLinks){const contact=$$('#contact .ci').find(row=>row.querySelector('b')?.textContent.toLowerCase()===item.label.toLowerCase());if(contact){let link=contact.querySelector('a');if(!link){link=node('a');contact.lastElementChild.append(link)}link.href=validHref(item.href)?item.href:'#contact';link.textContent=item.label;if(/^https?:\/\//i.test(link.href)){link.target='_blank';link.rel='noopener'}}}}
+function renderProfile(profile){if(!profile||typeof profile!=='object'||Array.isArray(profile))return;$('.hero .hi').textContent=profile.greeting;$('.hero h1').replaceChildren(node('b',profile.first_name),document.createTextNode(' '+profile.last_name));$('.hero .lead').textContent=profile.intro;roles.splice(0,roles.length,...profile.roles);r=0;$('#typed').textContent=roles[0]||'';$('.logo').replaceChildren(node('i','R'),document.createTextNode(`${profile.first_name} ${profile.last_name}`));$('footer b').textContent=`${profile.first_name} ${profile.last_name}`;renderSocials(profile);const pic=$('.pic');pic.querySelectorAll('.st').forEach(stat=>stat.remove());(profile.stats||[]).slice(0,2).forEach((stat,index)=>{const box=node('div','',`st ${index===0?'s2':'s1'}`);box.append(node('b',stat.value),document.createTextNode(stat.label));pic.append(box)})}
+function renderServices(items){const grid=$('#services .g3');grid.replaceChildren(...items.map(item=>{const card=node('article','','card');card.append(node('div',item.icon,'ic'),node('small',item.category),node('h3',item.title),node('p',item.description),makeLink(item.link,item.href));return card}))}
+function renderSkills(items){const grid=$('#skills .sk');grid.replaceChildren(...items.map(item=>{const card=node('article','','card'),heading=node('h4'),percent=node('span',`${item.percent}%`),bar=node('div','','bar'),fill=node('i');heading.append(document.createTextNode(item.name),percent);fill.dataset.w=item.percent;fill.style.width=`${item.percent}%`;bar.append(fill);card.append(heading,bar,node('p',item.description));return card}))}
+function renderProjects(items){const grid=$('#wg');grid.replaceChildren(...items.map(item=>{const card=node('article','','card wk');card.dataset.c=item.category;const thumbnail=node('div',item.mark,'th'),body=node('div','','bd');body.append(node('small',item.label),node('h3',item.title),node('p',item.description),makeLink('View Project',item.href));card.append(thumbnail,body);return card}));const selected=$('.tabs button.on')?.dataset.f||'all';$$('.wk').forEach(card=>card.classList.toggle('hide',selected!=='all'&&card.dataset.c!==selected))}
+function renderTimeline(items,title){const column=node('div');column.append(node('h3',title));for(const item of items){const entry=node('article','','tl');entry.append(node('h4',item.title),node('em',item.meta),node('p',item.description));column.append(entry)}return column}
+function renderResume(education,experience){$('.res').replaceChildren(renderTimeline(education,'Education'),renderTimeline(experience,'Experience'))}
+function renderTestimonials(items){tt.replaceChildren(...items.map(item=>{const card=node('article','','card'),initial=(item.name||'?').trim().charAt(0).toUpperCase();card.append(node('div',initial,'av'),node('p',item.quote),node('h4',item.name),node('span',item.role));return card}));k=0;rebuildDots()}
+function renderPricing(items){const grid=$('#pricing .g3');grid.replaceChildren(...items.map(item=>{const data=item,card=node('article','','card pr');if(data.popular){card.classList.add('pop');card.append(node('span','Popular','tag'))}const price=node('div','','am'),currency=node('sup','₹'),cadence=node('small',`/ ${data.cadence}`);price.append(currency,document.createTextNode(Number(data.amount).toLocaleString('en-IN')),document.createTextNode(' '),cadence);const features=node('ul');for(const feature of data.features||[])features.append(node('li',feature));for(const feature of data.excluded||[]){const itemNode=node('li',feature,'no');features.append(itemNode)}card.append(node('h3',data.title),price,node('p',data.description),features,makeLink('Start Project','#contact','btn'+(data.popular?'':' o')));return card}))}
+function renderBlog(items){const grid=$('#blog .g3');grid.replaceChildren(...items.map(item=>{const card=node('article','','card bl'),image=node('div','','im'),date=node('time',item.date);card.append(image,date,node('h3',item.title),node('p',item.description),makeLink('Read more',item.href));return card}))}
+function renderCms(content){renderProfile(content.profile);renderServices(content.services||[]);renderSkills(content.skills||[]);renderProjects(content.projects||[]);renderResume(content.education||[],content.experience||[]);renderTestimonials(content.testimonials||[]);renderPricing(content.pricing||[]);renderBlog(content.blog||[])}
+async function loadCms(){if(!['http:','https:'].includes(location.protocol))return;try{const response=await fetch('/api/content',{headers:{Accept:'application/json'},cache:'no-store'});if(!response.ok)throw new Error(`Content API returned ${response.status}`);renderCms(await response.json())}catch(error){console.error('Unable to load portfolio content:',error);const status=$('#cms-status');status.textContent='Live content could not be loaded. Please try refreshing this page.';status.classList.add('error')}}
+loadCms();
+$('#cf').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type="submit"]'),result=$('#ok');button.disabled=true;result.textContent='Sending…';result.style.display='inline';result.classList.remove('error');try{const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:$('#contact-name').value,email:$('#contact-email').value,subject:$('#contact-subject').value,message:$('#contact-message').value,website:$('#contact-website').value})});const body=await response.json();if(!response.ok)throw new Error(typeof body.detail==='string'?body.detail:'Please check your details and try again.');result.textContent=body.message;form.reset()}catch(error){console.error('Unable to submit contact form:',error);result.textContent=error.message||'Message could not be sent. Please try again.';result.classList.add('error')}finally{button.disabled=false}});
 </script>
 </body>
 </html>

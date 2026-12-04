@@ -1,0 +1,374 @@
+{
+  "profile": [
+    {
+      "slug": "main",
+      "title": "Hero profile",
+      "data": {
+        "first_name": "Raghav",
+        "last_name": "Gupta",
+        "greeting": "Hello, my name is",
+        "roles": [
+          "Future Software Engineer",
+          "Web Developer in Progress",
+          "Startup Storyteller"
+        ],
+        "intro": "BCA first-year student from India. I learn web development, break down startups on Instagram as @bizzwithraghav, and enjoy building ideas that feel premium.",
+        "socials": [
+          {
+            "label": "LinkedIn",
+            "href": "https://www.linkedin.com/in/raghav-gupta-483aa9344"
+          },
+          {
+            "label": "Instagram",
+            "href": "https://www.instagram.com/bizzwithraghav"
+          }
+        ],
+        "stats": [
+          {
+            "value": 10,
+            "label": "Day Startup Series"
+          },
+          {
+            "value": 1,
+            "label": "Year of BCA Journey"
+          }
+        ]
+      }
+    }
+  ],
+  "services": [
+    {
+      "slug": "web-development",
+      "title": "Web Design (HTML & CSS)",
+      "data": {
+        "category": "Web Development",
+        "title": "Web Design (HTML & CSS)",
+        "description": "Clean, responsive landing pages and portfolio websites built from scratch.",
+        "icon": "◧",
+        "link": "See Pricing",
+        "href": "#pricing"
+      }
+    },
+    {
+      "slug": "content-creation",
+      "title": "Startup Breakdown Videos",
+      "data": {
+        "category": "Content Creation",
+        "title": "Startup Breakdown Videos",
+        "description": "Short 1–2 minute videos that explain how businesses and startups work in simple language.",
+        "icon": "▶",
+        "link": "See Pricing",
+        "href": "#pricing"
+      }
+    },
+    {
+      "slug": "video-editing",
+      "title": "Reels & Invite Videos",
+      "data": {
+        "category": "Video Editing",
+        "title": "Reels & Invite Videos",
+        "description": "Photo-and-video edits for events, thank-you videos and social media reels.",
+        "icon": "✂",
+        "link": "See Pricing",
+        "href": "#pricing"
+      }
+    },
+    {
+      "slug": "writing",
+      "title": "LinkedIn & Instagram Posts",
+      "data": {
+        "category": "Writing",
+        "title": "LinkedIn & Instagram Posts",
+        "description": "Clear, researched posts about business terms and startup lessons.",
+        "icon": "✎",
+        "link": "See Pricing",
+        "href": "#pricing"
+      }
+    }
+  ],
+  "skills": [
+    {
+      "slug": "html",
+      "title": "HTML",
+      "data": {
+        "name": "HTML",
+        "percent": 60,
+        "description": "Structuring pages semantically, learning step by step with Apna College."
+      }
+    },
+    {
+      "slug": "css",
+      "title": "CSS",
+      "data": {
+        "name": "CSS",
+        "percent": 55,
+        "description": "Layouts, flexbox, grid and responsive design."
+      }
+    },
+    {
+      "slug": "javascript",
+      "title": "JavaScript",
+      "data": {
+        "name": "JavaScript",
+        "percent": 25,
+        "description": "Next on the roadmap after finishing CSS."
+      }
+    },
+    {
+      "slug": "video-editing",
+      "title": "Video Editing",
+      "data": {
+        "name": "Video Editing",
+        "percent": 65,
+        "description": "Reels, invite videos and storytelling with photos."
+      }
+    },
+    {
+      "slug": "startup-research",
+      "title": "Startup Research",
+      "data": {
+        "name": "Startup Research",
+        "percent": 75,
+        "description": "Reading and simplifying business models and founder stories."
+      }
+    },
+    {
+      "slug": "content-writing",
+      "title": "Content Writing",
+      "data": {
+        "name": "Content Writing",
+        "percent": 70,
+        "description": "Hinglish and English scripts that are easy to follow."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "slug": "personal-portfolio",
+      "title": "Personal Portfolio",
+      "data": {
+        "category": "dev",
+        "label": "Development",
+        "title": "Personal Portfolio",
+        "description": "This premium one-page portfolio, built with HTML, CSS and JS.",
+        "href": "#contact",
+        "mark": "</>"
+      }
+    },
+    {
+      "slug": "startup-breakdowns",
+      "title": "Startup Breakdowns",
+      "data": {
+        "category": "content",
+        "label": "Content",
+        "title": "Startup Breakdowns",
+        "description": "A 10-day series explaining startups in 1–2 minute videos.",
+        "href": "https://www.instagram.com/bizzwithraghav",
+        "mark": "10"
+      }
+    },
+    {
+      "slug": "wedding-invite",
+      "title": "Wedding Invite Video",
+      "data": {
+        "category": "video",
+        "label": "Video",
+        "title": "Wedding Invite Video",
+        "description": "A family invite video made from photos and invitation cards.",
+        "href": "#contact",
+        "mark": "♥"
+      }
+    },
+    {
+      "slug": "thank-you-video",
+      "title": "Thank-You Video",
+      "data": {
+        "category": "video",
+        "label": "Video",
+        "title": "Thank-You Video",
+        "description": "A milestone video celebrating a 7,000-follower community.",
+        "href": "#contact",
+        "mark": "7K"
+      }
+    },
+    {
+      "slug": "linkedin-journey",
+      "title": "LinkedIn Journey",
+      "data": {
+        "category": "content",
+        "label": "Content",
+        "title": "LinkedIn Journey",
+        "description": "Sharing what I learn about tech and business, one post at a time.",
+        "href": "https://www.linkedin.com/in/raghav-gupta-483aa9344",
+        "mark": "in"
+      }
+    },
+    {
+      "slug": "dev-studio",
+      "title": "Team Dev Studio Page",
+      "data": {
+        "category": "dev",
+        "label": "Development",
+        "title": "Team Dev Studio Page",
+        "description": "An Instagram page by our 4-person team to showcase web and app work.",
+        "href": "#contact",
+        "mark": "4"
+      }
+    }
+  ],
+  "education": [
+    {
+      "slug": "bca",
+      "title": "BCA (Bachelor of Computer Applications)",
+      "data": {
+        "title": "BCA (Bachelor of Computer Applications)",
+        "meta": "First Year – Present",
+        "description": "Building a base in computer science and programming."
+      }
+    },
+    {
+      "slug": "apna-college",
+      "title": "Web Development – Apna College",
+      "data": {
+        "title": "Web Development – Apna College",
+        "meta": "Self-learning on YouTube",
+        "description": "Started with HTML and CSS, moving toward JavaScript."
+      }
+    }
+  ],
+  "experience": [
+    {
+      "slug": "bizzwithraghav",
+      "title": "Creator, bizzwithraghav",
+      "data": {
+        "title": "Creator, bizzwithraghav",
+        "meta": "2026 – Present",
+        "description": "Making short videos on business terms and startup learnings."
+      }
+    },
+    {
+      "slug": "dev-studio-team",
+      "title": "Team Member, Dev Studio",
+      "data": {
+        "title": "Team Member, Dev Studio",
+        "meta": "2026 – Present",
+        "description": "Part of a 4-person team launching web and app development services."
+      }
+    }
+  ],
+  "testimonials": [
+    {
+      "slug": "review-a",
+      "title": "Review A",
+      "data": {
+        "quote": "Add a real client or friend review here. Short, specific feedback works best.",
+        "name": "Name Surname",
+        "role": "Role"
+      }
+    },
+    {
+      "slug": "review-b",
+      "title": "Review B",
+      "data": {
+        "quote": "Replace this with feedback on your videos, designs or websites.",
+        "name": "Name Surname",
+        "role": "Role"
+      }
+    },
+    {
+      "slug": "review-c",
+      "title": "Review C",
+      "data": {
+        "quote": "Three reviews are enough to make this section feel credible.",
+        "name": "Name Surname",
+        "role": "Role"
+      }
+    }
+  ],
+  "pricing": [
+    {
+      "slug": "per-video",
+      "title": "Per Video",
+      "data": {
+        "title": "Per Video",
+        "amount": 499,
+        "cadence": "video",
+        "description": "For single reels or short edits.",
+        "features": [
+          "Script help",
+          "Editing & captions"
+        ],
+        "excluded": [
+          "Posting support"
+        ],
+        "popular": false
+      }
+    },
+    {
+      "slug": "website",
+      "title": "Website",
+      "data": {
+        "title": "Website",
+        "amount": 2999,
+        "cadence": "project",
+        "description": "A responsive one-page website.",
+        "features": [
+          "Custom design",
+          "Mobile friendly",
+          "Contact form"
+        ],
+        "excluded": [],
+        "popular": true
+      }
+    },
+    {
+      "slug": "monthly",
+      "title": "Monthly",
+      "data": {
+        "title": "Monthly",
+        "amount": 7999,
+        "cadence": "month",
+        "description": "Ongoing content for a brand.",
+        "features": [
+          "12 videos",
+          "Posts & captions",
+          "Posting support"
+        ],
+        "excluded": [],
+        "popular": false
+      }
+    }
+  ],
+  "blog": [
+    {
+      "slug": "what-is-a-startup",
+      "title": "What is a startup, really?",
+      "data": {
+        "title": "What is a startup, really?",
+        "date": "November 2026",
+        "description": "A simple way to tell a startup from a regular small business.",
+        "href": "https://www.instagram.com/bizzwithraghav"
+      }
+    },
+    {
+      "slug": "learning-html-css",
+      "title": "Learning HTML & CSS as a BCA student",
+      "data": {
+        "title": "Learning HTML & CSS as a BCA student",
+        "date": "November 2026",
+        "description": "What I study each week and how I stay consistent.",
+        "href": "#contact"
+      }
+    },
+    {
+      "slug": "film-startup-breakdowns",
+      "title": "Why I film startup breakdowns",
+      "data": {
+        "title": "Why I film startup breakdowns",
+        "date": "December 2026",
+        "description": "Explaining ideas simply is the fastest way to understand them.",
+        "href": "#contact"
+      }
+    }
+  ]
+}
